@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <title>Intramurals Team Checker</title>
+
+   <style>
+        body {
+            background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .chiikawa-card {
+            background-color: #fff0f7;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 213, 0.4);
+            border: none;
+            text-align: center; 
+            padding: 2rem;
+        }
+
+        h2 {
+            color: #d63384;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            color: #b03060;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check {
+            justify-content: center; 
+        }
+
+        .form-check-input:checked {
+            background-color: #ff69b4;
+            border-color: #ff69b4;
+        }
+
+        .form-select {
+            border-radius: 12px;
+            border: 1px solid #ffb6d9;
+            text-align-last: center; 
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-signup {
+            background-color: #ff69b4;
+            color: white;
+            border-radius: 999px;
+            font-weight: 600;
+            padding: 10px 0;
+            border: none;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-signup:hover {
+            background-color: #ff85c2;
+        }
+
+        #output {
+            color: #8b005d;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card chiikawa-card p-4 w-50">
+        <h2 class="text-center mb-4">Intramurals Team Checker</h2>
+
+        <form>
+            <div class="mb-3">
+                <label class="form-label">Are you done with the online registration?</label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="reg_status" value="yes">
+                    <label class="form-check-label">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="reg_status" value="no">
+                    <label class="form-check-label">No</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Do you have medical clearance?</label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="med_status" value="yes">
+                    <label class="form-check-label">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="med_status" value="no">
+                    <label class="form-check-label">No</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Grade & Section</label>
+                <select id="grade" class="form-select mb-2">
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                </select>
+
+                <select id="class_section" class="form-select"> <!-- Chiikawa teams. Not OBMC -->
+                    <option value="emerald">Chiikawa</option>
+                    <option value="ruby">Hachiware</option>
+                    <option value="sapphire">Usagi</option>
+                    <option value="topaz">Momonga</option>
+                </select>
+            </div>
+
+            <div class="d-grid">
+                <input type="button" py-click="check_intrams" value="Sign Up" class="btn btn-signup">
+            </div>
+        </form>
+
+        <center> <!--Just an alignment-->
+            <div id="output" class="mt-3"></div>
+            <div id="image" class="mt-3"></div>
+        </center>
+    </div>
+
+    <py-script src="main.py"></py-script>
+</body>
+</html>
